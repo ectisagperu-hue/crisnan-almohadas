@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almohadas Crisnan - Las Mejores Almohadas para tu Descanso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .floating-btn {
+            position: fixed;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn {
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .cart-btn {
+            bottom: 90px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+        }
+
+        .promotion-card {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .star-rating {
+            color: #ffd700;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-bed text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">ALMOHADAS CRISNAN</h1>
+                        <p class="text-sm text-gray-600">Tu descanso perfecto</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="text-center">
+                        <i class="fas fa-clock text-purple-500"></i>
+                        <p class="text-sm font-semibold">Lun - Sáb</p>
+                        <p class="text-xs text-gray-600">8AM - 6PM</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-shipping-fast text-green-500"></i>
+                        <p class="text-sm font-semibold">Envío Gratis</p>
+                        <p class="text-xs text-gray-600">En Comas</p>
+                    </div>
+                    <a href="https://wa.me/51935486170" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 transition">
+                        <i class="fab fa-whatsapp mr-2"></i>935 486 170
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section pt-20">
+        <div class="container mx-auto px-4 py-16">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0">
+                    <h2 class="text-5xl lg:text-6xl font-bold text-gray-800 mb-6">
+                        El Mejor <span class="text-purple-600">Descanso</span> Te Espera
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8">
+                        Descubre nuestra exclusiva colección de almohadas diseñadas para brindarte el máximo confort y un sueño reparador.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button onclick="scrollToProducts()" class="bg-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-purple-700 transition">
+                            Ver Productos
+                        </button>
+                        <a href="https://wa.me/51935486170" class="bg-green-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-600 transition">
+                            Pedir Ahora
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a676201c-164a-438d-9131-1c230ec5c754.png" alt="Mujer joven sonriendo cómodamente acostada en una cama con almohadas suaves y elegantes en tonos blancos y pasteles, iluminación cálida y acogedora" class="rounded-lg shadow-2xl w-full" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones Especiales -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 mb-12">
+                <i class="fas fa-fire text-red-500 mr-3"></i>Promociones Especiales
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="promotion-card rounded-lg p-8 text-center card-hover">
+                    <i class="fas fa-gift text-6xl mb-4 opacity-80"></i>
+                    <h4 class="text-2xl font-bold mb-4">OFERTA 2x1</h4>
+                    <p class="text-lg mb-4">Compra 2 almohadas y llévate 1 GRATIS</p>
+                    <p class="text-sm opacity-80">*Válido hasta fin de mes</p>
+                </div>
+                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-lg p-8 text-center card-hover text-white">
+                    <i class="fas fa-truck text-6xl mb-4 opacity-80"></i>
+                    <h4 class="text-2xl font-bold mb-4">ENVÍO GRATIS</h4>
+                    <p class="text-lg mb-4">En compras mayores a S/100 en Comas</p>
+                    <p class="text-sm opacity-80">*Delivery el mismo día</p>
+                </div>
+                <div class="bg-gradient-to-r from-green-400 to-blue-500 rounded-lg p-8 text-center card-hover text-white">
+                    <i class="fas fa-percentage text-6xl mb-4 opacity-80"></i>
+                    <h4 class="text-2xl font-bold mb-4">DESCUENTO 20%</h4>
+                    <p class="text-lg mb-4">En tu primera compra online</p>
+                    <p class="text-sm opacity-80">*Usa el código: CRISNAN20</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 mb-12">Nuestras Almohadas</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3fe52fcc-9d56-49fe-abbb-0294b488afef.png" alt="Almohada de memory foam ergonómica blanca con diseño moderno y suave textura, perfecta para soporte cervical" class="w-full h-48 object-cover" />
+                        <div class="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 rounded text-sm font-bold">
+                            -25%
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Almohada Memory Foam</h4>
+                        <p class="text-gray-600 text-sm mb-4">Soporte ergonómico perfecto para tu cuello</p>
+                        <div class="flex items-center mb-4">
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600 text-sm">(45 reseñas)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-gray-400 line-through">S/ 80</span>
+                                <span class="text-2xl font-bold text-purple-600 ml-2">S/ 60</span>
+                            </div>
+                            <button onclick="addToCart('Memory Foam', 60)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/22ba7f0d-2564-4d19-908e-4413472e835d.png" alt="Almohada de plumas naturales extra suave en color blanco con funda de algodón premium, textura esponjosa y lujosa" class="w-full h-48 object-cover" />
+                        <div class="absolute top-2 left-2 bg-green-500 text-white px-2 py-1 rounded text-sm font-bold">
+                            NUEVO
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Almohada Pluma Natural</h4>
+                        <p class="text-gray-600 text-sm mb-4">Suavidad y confort premium</p>
+                        <div class="flex items-center mb-4">
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600 text-sm">(32 reseñas)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">S/ 45</span>
+                            <button onclick="addToCart('Pluma Natural', 45)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d36b329c-7e84-4add-b237-770be920216a.png" alt="Almohada ortopédica ergonómica con gel refrescante en tonos azules, diseño moderno para alivio de presión cervical" class="w-full h-48 object-cover" />
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Almohada Ortopédica Gel</h4>
+                        <p class="text-gray-600 text-sm mb-4">Efecto refrescante y soporte médico</p>
+                        <div class="flex items-center mb-4">
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600 text-sm">(58 reseñas)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">S/ 95</span>
+                            <button onclick="addToCart('Ortopédica Gel', 95)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5f31ef64-2668-4426-b64d-0499b4674e27.png" alt="Almohada de bambú ecológica en tonos naturales con textura suave y transpirable, diseño sostenible y antibacterial" class="w-full h-48 object-cover" />
+                        <div class="absolute top-2 left-2 bg-green-600 text-white px-2 py-1 rounded text-sm font-bold">
+                            ECO
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Almohada Bambú Eco</h4>
+                        <p class="text-gray-600 text-sm mb-4">100% natural y antibacterial</p>
+                        <div class="flex items-center mb-4">
+                            <div class="star-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="ml-2 text-gray-600 text-sm">(41 reseñas)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-purple-600">S/ 55</span>
+                            <button onclick="addToCart('Bambú Eco', 55)" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center text-gray-800 mb-12">Lo que dicen nuestros clientes</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e0ca958-20d1-4b1d-8c5d-2efb619c8c20.png" alt="Foto de perfil de María Gonzales, mujer joven sonriente con cabello castaño" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h5 class="font-bold text-gray-800">María González</h5>
+                            <div class="star-rating text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Increíble calidad! Mi almohada memory foam ha mejorado completamente mi sueño. Ya no me despierto con dolor de cuello. Totalmente recomendado."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2c935279-84ff-46f8-adca-306bf33d979d.png" alt="Foto de perfil de Carlos Mendoza, hombre adulto con barba sonriendo amigablemente" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h5 class="font-bold text-gray-800">Carlos Mendoza</h5>
+                            <div class="star-rating text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Excelente servicio y entrega rápida. La almohada ortopédica me ha ayudado mucho con mis problemas cervicales. Volveré a comprar sin dudarlo."</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-6 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/45929414-58fd-4567-a04b-6b7a85b1cddd.png" alt="Foto de perfil de Ana Ruiz, mujer de mediana edad con sonrisa cálida y cabello recogido" class="w-12 h-12 rounded-full mr-4" />
+                        <div>
+                            <h5 class="font-bold text-gray-800">Ana Ruiz</h5>
+                            <div class="star-rating text-sm">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Las almohadas de pluma natural son súper cómodas y el precio es muy bueno. Mi familia está encantada con la compra. Gracias Crisnan!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">ALMOHADAS CRISNAN</h4>
+                    <p class="text-gray-200">Tu mejor descanso es nuestra prioridad. Calidad garantizada en cada producto.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Horarios de Atención</h5>
+                    <p class="text-gray-200">Lunes a Sábado</p>
+                    <p class="text-gray-200">8:00 AM - 6:00 PM</p>
+                    <p class="text-gray-200 text-sm mt-2">Domingos: Solo pedidos online</p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Contacto</h5>
+                    <p class="text-gray-200 mb-2">
+                        <i class="fab fa-whatsapp mr-2"></i>935 486 170
+                    </p>
+                    <p class="text-gray-200">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Comas, Lima - Perú
+                    </p>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Envíos</h5>
+                    <p class="text-gray-200">Envío GRATIS en Comas</p>
+                    <p class="text-gray-200 text-sm">Delivery el mismo día</p>
+                    <p class="text-gray-200 text-sm">Otros distritos consultar</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-300 mt-8 pt-6 text-center">
+                <p class="text-gray-200">© 2024 Almohadas Crisnan. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones Flotantes -->
+    <a href="https://wa.me/51935486170?text=Hola, me interesa conocer más sobre sus almohadas" class="floating-btn whatsapp-btn">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <button onclick="openCart()" class="floating-btn cart-btn">
+        <i class="fas fa-shopping-cart text-white text-xl"></i>
+        <span id="cartCount" class="cart-count">0</span>
+    </button>
+
+    <!-- Modal Carrito -->
+    <div id="cartModal" class="modal">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h4 class="text-xl font-bold">Carrito de Compras</h4>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="mb-4">
+                <p class="text-gray-500 text-center py-8">Tu carrito está vacío</p>
+            </div>
+            <div id="cartTotal" class="border-t pt-4 mb-4">
+                <p class="text-xl font-bold">Total: S/ 0</p>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition">
+                <i class="fab fa-whatsapp mr-2"></i>Pedir por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let cartTotal = 0;
+
+        function scrollToProducts() {
+            document.getElementById('productos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartDisplay();
+            
+            // Animación de confirmación
+            showNotification('Producto agregado al carrito!');
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotal');
+
+            cartCount.textContent = cart.length;
+            cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-8">Tu carrito está vacío</p>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="flex justify-between items-center py-2 border-b">
+                        <div>
+                            <p class="font-semibold">${item.name}</p>
+                            <p class="text-gray-600">S/ ${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            cartTotalElement.innerHTML = `<p class="text-xl font-bold">Total: S/ ${cartTotal}</p>`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+
+            let message = 'Hola! Me gustaría hacer el siguiente pedido:\n\n';
+            cart.forEach(item => {
+                message += `• ${item.name} - S/ ${item.price}\n`;
+            });
+            message += `\nTotal: S/ ${cartTotal}`;
+            message += '\n\n¿Podrían confirmar la disponibilidad y el tiempo de entrega?';
+
+            const whatsappUrl = `https://wa.me/51935486170?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCart();
+            }
+        });
+
+        // Animaciones al scroll
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.card-hover');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Inicializar animaciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.card-hover');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'all 0.6s ease';
+            });
+        });
+    </script>
+
+</body>
+</html>
+
